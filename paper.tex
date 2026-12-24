@@ -1,0 +1,508 @@
+% Moment and Perron value of rooted trees: a conjecture of Ciardo and the sharp bound. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Moment and Perron value of rooted trees: a conjecture of Ciardo and the sharp bound}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Moment and Perron value of rooted trees]{Moment and Perron value of rooted trees: a conjecture of Ciardo and the sharp bound}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C50, 05C05, 05C35, 05C81, 15A18}
+\keywords{rooted tree, Perron value, bottleneck matrix, moment, spider, Kemeny's constant}
+
+\begin{document}
+
+\begin{abstract}
+Let $T$ be a tree with $n\ge2$ vertices, one of which is the root. Its moment $\mu(T)$, the sum over all vertices of the
+distance to the root times the degree, comes from Kemeny's constant for random walks on trees. Its Perron value $\rho(T)$,
+the largest eigenvalue of the bottleneck matrix, whose entries count the common vertices of two paths to the root, comes from
+the algebraic connectivity. Ciardo proved that $\mu(T)/\rho(T)$ is less than $4n/7$ and can be arbitrarily large, and
+conjectured that it is at most a constant times $\ln n$. We show that this is false: if the root has $l$ branches and each
+of them is a path with $l$ vertices, then the quotient is at least $l/2=\sqrt{n-1}/2$. The order $\sqrt n$ is the right one.
+We prove $\mu(T)<C\sqrt{n-1}\,\rho(T)$ for every $T$, where $C=0.82516\dots$ is the maximum of $\sqrt{y^3\cot y}$ for
+$0<y<\pi/2$, and no smaller constant is possible. This follows from a lower bound for $\rho(T)$ in terms of $n$ and $\mu(T)$
+that is attained exactly by the spiders whose legs have equal length. The same $C$ is the best constant in the resulting
+bound for Kemeny's constant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Two numbers for a rooted tree}
+
+Let $T$ be a tree with $n$ vertices, one of which, $r$, is chosen as the root. For a vertex $v$ let $d(v)$ be its distance
+from $r$, that is the number of edges on the path from $v$ to $r$. The \emph{moment} of $T$ is
+\begin{equation}\label{eq:mu}
+  \mu(T)=\sum_vd(v)\deg(v)=\sum_{v\ne r}(2d(v)-1).
+\end{equation}
+The first sum is the definition of Ciardo, Dahl and Kirkland \cite{CDK}. An edge whose ends have the distances $d-1$ and $d$
+from the root contributes $(d-1)+d$ to it, and there is one such edge for every vertex $v\ne r$, with $d=d(v)$. This gives
+the second sum. So the moment depends only on $n$ and on the sum of the distances of all vertices from the root.
+
+The \emph{bottleneck matrix} $M=(m_{uv})$ of $T$ has a row and a column for every vertex, and $m_{uv}$ is the number of
+vertices that lie both on the path from $u$ to $r$ and on the path from $v$ to $r$, ends included. The \emph{Perron value}
+$\rho(T)$ is the largest eigenvalue of $M$. For example, let $T$ be the path $a_2a_1rb_1b_2$ with its middle vertex $r$ as
+the root. Then $\mu(T)=1+3+1+3=8$. The tree, its bottleneck matrix for the order $r,a_1,a_2,b_1,b_2$ of the vertices, and
+its Perron value are
+\[
+  \begin{tikzpicture}[baseline=-3pt,v/.style={circle,fill,inner sep=1.5pt}]
+    \node[rectangle,draw,fill,inner sep=2.4pt,label=left:{$r$}] (r) at (0,0) {};
+    \node[v,label=above:{$a_1$}] (a1) at (1.1,0.5) {};
+    \node[v,label=above:{$a_2$}] (a2) at (2.4,0.5) {};
+    \node[v,label=below:{$b_1$}] (b1) at (1.1,-0.5) {};
+    \node[v,label=below:{$b_2$}] (b2) at (2.4,-0.5) {};
+    \draw (r)--(a1)--(a2);
+    \draw (r)--(b1)--(b2);
+  \end{tikzpicture}
+  \qquad\qquad
+  M=\begin{pmatrix}1&1&1&1&1\\1&2&2&1&1\\1&2&3&1&1\\1&1&1&2&2\\1&1&1&2&3\end{pmatrix},\qquad\rho(T)=7.184\dots
+\]
+
+The Perron value comes from the algebraic connectivity: if $T$ is a branch of a larger tree $G$ at a vertex $z$, and $r$ is
+the neighbor of $z$ in $T$, then $M$ is a diagonal block of the inverse of the matrix that is left when the row and the
+column of $z$ are removed from the Laplacian matrix of $G$, see \cite{KNS} and \cite[Theorem 1.1]{Ciardo}. The moment
+describes how Kemeny's constant for the random walk changes when trees are joined, see Section~\ref{sec:kemeny}.
+
+\subsection{The conjecture}
+
+Ciardo \cite{Ciardo} compared the two numbers. The quotient $\mu(T)/\rho(T)$ tends to $1$ for stars with the center as the
+root and to $\pi^2/4$ for paths with an end as the root \cite[Examples 3 and 4]{Ciardo}. It is less than $4n/7$ for every
+rooted tree with $n$ vertices \cite[Theorem 5.5]{Ciardo}, and it can be arbitrarily large \cite[Theorem 5.6]{Ciardo}. The
+trees that show this are built recursively. An example is the tree in which every vertex has $k\ge2$ children, except the
+leaves, which all have the same distance from the root. For these trees, with $k$ fixed, the quotient grows like $\ln n$,
+and this led to the conjecture that closes the paper.
+
+\begin{conjecture}[Ciardo {\cite[Conjecture 5.9]{Ciardo}}]\label{conj}
+There is a real number $\alpha_0$ such that $\mu(T)\le\alpha_0\ln(n)\,\rho(T)$ for every rooted tree $T$ with $n$ vertices.
+\end{conjecture}
+
+This is false, and the trees that show it are simple. A rooted tree is a \emph{spider} if every vertex except the root has
+at most one child, that is at most one neighbor that is farther away from the root. The branches of a spider at the root are
+paths, its \emph{legs}, and the length of a leg is the number of its vertices, where the root is not counted. Let $S(k,l)$
+be the spider with $k$ legs of length $l$. It has $n=kl+1$ vertices. The tree in the example above is $S(2,2)$. The tree
+$S(1,l)$ is a path with an end as the root, and $S(k,1)$ is a star with its center as the root.
+
+\begin{proposition}\label{prop:counter}
+Let $l\ge2$ and $T=S(l,l)$. Then $n=l^2+1$, $\mu(T)=l^3$, $\rho(T)\le\frac12(3l^2+l+2)$, and
+\[
+  \frac{\mu(T)}{\rho(T)}\ \ge\ \frac{2l^3}{3l^2+l+2}\ \ge\ \frac l2\ =\ \frac{\sqrt{n-1}}2 .
+\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:mu} every leg contributes $1+3+\dots+(2l-1)=l^2$ to the moment. The largest eigenvalue of a matrix with
+positive entries is at most the largest row sum. In the row of a vertex at distance $a$ from the root the entry at a vertex
+of the same leg at distance $b$ is $1+\min(a,b)\le1+b$, and all entries at other vertices are $1$. So no row sum is larger
+than $n+(1+2+\dots+l)=\frac12(3l^2+l+2)$. The second inequality in the display is equivalent to $l^2-l-2\ge0$, that is to
+$(l-2)(l+1)\ge0$.
+\end{proof}
+
+Since $\sqrt{n-1}/\ln n$ is not bounded, Conjecture~\ref{conj} is false. For example, the quotient is $14.515\dots$ for
+$S(20,20)$, where $\ln n=5.99\dots$, and $118.155\dots$ for $S(160,160)$, where $\ln n=10.15\dots$ In the terms of
+\cite{Ciardo} the tree $S(l,l)$ is a rooted sum of paths, and a bound of the same kind also follows from Propositions 4.2
+and 4.3 there.
+
+\subsection{The sharp bound}
+
+Let
+\begin{equation}\label{eq:C}
+  C=\max_{0<y<\pi/2}\sqrt{y^3\cot y}=0.8251644\dots
+\end{equation}
+The derivative of $y^3\cot y$ is $y^2(3\sin2y-2y)/(2\sin^2y)$. Since $\sin(2y)/(2y)$ decreases from $1$ to $0$ on
+$(0,\pi/2)$, it has exactly one zero there, and the maximum is attained only at the solution $y_0=1.1394313\dots$ of the
+equation $\sin2y=2y/3$.
+
+\begin{theorem}\label{thm:bound}
+Every rooted tree $T$ with $n\ge2$ vertices satisfies $\mu(T)<C\sqrt{n-1}\,\rho(T)$. The constant $C$ is the best possible:
+if $R_n$ is the largest value of $\mu(T)/\rho(T)$ for the rooted trees $T$ with $n$ vertices, then $R_n/\sqrt n$ tends to
+$C$.
+\end{theorem}
+
+The limit is reached by spiders $S(k,l)$ for which $k/l$ tends to $1/(y_0\tan y_0)=0.4039507\dots$ Theorem~\ref{thm:bound}
+is a consequence of the following result, which is exact for every $n$.
+
+\begin{theorem}\label{thm:exact}
+Let $T$ be a rooted tree with $n\ge2$ vertices, and let $s=\mu(T)/(n-1)$. Then $s\ge1$, the equation
+\begin{equation}\label{eq:angle}
+  (n-1)\sin\theta\,\sin(s\theta)=s\cos\tfrac{3\theta}2\,\cos\bigl((s+\tfrac12)\theta\bigr)
+\end{equation}
+has exactly one solution $\theta^*$ with $0<\theta^*<\pi/(2s+1)$, and
+\[
+  \rho(T)\ge\frac1{4\sin^2(\theta^*/2)} .
+\]
+Equality holds if and only if $T$ is a spider $S(k,l)$ with $k,l\ge1$.
+\end{theorem}
+
+For $S(k,l)$ we have $n-1=kl$ and $s=l$. So the theorem says that $S(k,l)$ has the smallest Perron value among all rooted
+trees with the same number of vertices and the same sum of the distances from the root. For $k=1$, where
+$\theta^*=\pi/(2n+1)$, and for $l=1$ it gives the known formulas for paths and stars \cite[(1) and (2)]{Ciardo}.
+
+The proof follows the Perron vector from the leaves to the root. The part of the tree that lies behind a vertex $v$ acts on
+the rest like a path of a certain real length $q(v)$ (Lemma~\ref{lem:perron}). The main step is an estimate for $q(v)$ in
+terms of the number of edges and the moment of this part (Lemma~\ref{lem:main}).
+
+\section{The Perron vector}\label{sec:perron}
+
+Let $T$ be a rooted tree with $n\ge2$ vertices and root $r$. The \emph{parent} of a vertex $v\ne r$ is its neighbor on the
+path to the root, and $v$ is a \emph{child} of its parent. A \emph{leaf} is a vertex without children. For every vertex $v$
+let $T_v$ be the rooted tree with root $v$ that consists of $v$ and of all vertices whose path to $r$ contains $v$. So
+$T_r=T$. All entries of $M$ are at least $1$, and therefore $\rho(T)\ge n\ge2$. Hence there is exactly one angle $\theta$ with
+\begin{equation}\label{eq:theta}
+  \frac1{\rho(T)}=2-2\cos\theta=4\sin^2\frac\theta2,\qquad0<\theta<\frac\pi3 .
+\end{equation}
+We fix it for this section and the next two, and put
+\[
+  t=\tan\frac\theta2,\qquad b=\frac\pi{2\theta}-\frac12>1,\qquad
+  F(s)=\tan\bigl((s+\tfrac12)\theta\bigr)-t\quad(0\le s<b).
+\]
+Here $0\le s<b$ means that $\theta/2\le(s+\frac12)\theta<\pi/2$. So $F$ is continuous and increasing, $F(0)=0$, and $F(s)$
+tends to infinity for $s\to b$.
+
+\begin{lemma}\label{lem:perron}
+For every vertex $v$ of $T$ there is a number $q(v)$ with $0\le q(v)<b$ such that
+\begin{enumerate}
+\item[(a)] $q(v)+1<b$ for $v\ne r$, and $q(r)+1=b$;
+\item[(b)] $F(q(v))=\sum_cF(q(c)+1)$ for every vertex $v$, where $c$ runs through the children of $v$.
+\end{enumerate}
+\end{lemma}
+
+For a leaf the sum in (b) is empty, and $q(v)=0$. If $v$ has only one child $c$, then $q(v)=q(c)+1$. So if $T_v$ is a path
+with $l$ edges and $v$ is one of its ends, then $q(v)=l$.
+
+\begin{proof}
+Let $\varphi$ be an eigenvector of $M$ for the eigenvalue $\rho=\rho(T)$ with positive entries, which exists because the
+entries of $M$ are positive. Let $\lambda=1/\rho$, and let $\Phi(v)$ be the sum of $\varphi$ over the vertices of $T_v$. The
+entry $m_{vu}$ is the number of vertices $w$ on the path from $v$ to $r$ such that $u$ belongs to $T_w$. So the equation
+$M\varphi=\rho\varphi$ says that $\rho\varphi(v)$ is the sum of $\Phi(w)$ over the vertices $w$ on the path from $v$ to $r$.
+For $v=r$ this sum is $\Phi(r)$. For $v\ne r$ we subtract the equation for the parent $p$ of $v$ and get
+\begin{equation}\label{eq:difference}
+  \varphi(r)=\lambda\Phi(r),\qquad\varphi(v)-\varphi(p)=\lambda\Phi(v)\quad(v\ne r).
+\end{equation}
+For $v\ne r$ with the parent $p$ let $a(v)=\varphi(v)/\varphi(p)-1$, which is positive by \eqref{eq:difference}. For every
+vertex $v$ let $A(v)$ be the sum of $a(c)$ over the children $c$ of $v$. Since $\Phi(v)$ is the sum of $\varphi(v)$ and of
+the numbers $\Phi(c)$, we get
+\[
+  \lambda\Phi(v)=\lambda\varphi(v)+\sum_c\bigl(\varphi(c)-\varphi(v)\bigr)=\varphi(v)\bigl(\lambda+A(v)\bigr).
+\]
+With \eqref{eq:difference} it follows that $A(r)=1-\lambda$, and for $v\ne r$ that $\varphi(p)=\varphi(v)(1-\lambda-A(v))$.
+Hence
+\begin{equation}\label{eq:step}
+  1-\lambda-A(v)>0\quad\text{and}\quad a(v)=\frac1{1-\lambda-A(v)}-1\qquad(v\ne r).
+\end{equation}
+
+Since $A(v)\ge0$, there is exactly one number $q(v)$ with $0\le q(v)<b$ and $A(v)=\sin\theta\,F(q(v))$. Let
+$X=(q(v)+\frac12)\theta$, so that $\theta/2\le X<\pi/2$. From $1-\cos\theta=t\sin\theta$ we get
+$1-\lambda=2\cos\theta-1=\cos\theta-t\sin\theta$ and
+\[
+  1-\lambda-A(v)=\cos\theta-\sin\theta\tan X=\frac{\cos(X+\theta)}{\cos X} .
+\]
+For $v=r$ this is $0$, and since $X+\theta<\pi$, it follows that $X+\theta=\pi/2$, that is $q(r)+1=b$. For $v\ne r$ it is
+positive, so $X+\theta<\pi/2$, that is $q(v)+1<b$. This proves (a). For $v\ne r$ we get from \eqref{eq:step} and from
+$\cos X=\cos(X+\theta)\cos\theta+\sin(X+\theta)\sin\theta$
+\begin{align*}
+  a(v)&=\frac{\cos X}{\cos(X+\theta)}-1=\cos\theta+\sin\theta\tan(X+\theta)-1\\
+  &=\sin\theta\,\bigl(\tan(X+\theta)-t\bigr)=\sin\theta\,F(q(v)+1).
+\end{align*}
+We add this up over the children of a vertex, divide by $\sin\theta$, and obtain (b).
+\end{proof}
+
+\section{Two functions}\label{sec:functions}
+
+For $0\le s<b$ let $X=(s+\frac12)\theta$. The addition theorem gives
+\begin{equation}\label{eq:F}
+  F(s)=\tan X-\tan\frac\theta2=\frac{\sin(s\theta)}{\cos X\,\cos(\theta/2)} .
+\end{equation}
+Let $G(s)=F(s)/s$ for $0<s<b$.
+
+\begin{lemma}\label{lem:functions}
+\begin{enumerate}
+\item[(a)] $F'(s)=\theta\bigl(1+(F(s)+t)^2\bigr)$ for $0\le s<b$.
+\item[(b)] $G$ is positive, strictly increasing and strictly convex, and $G(s)$ tends to infinity for $s\to b$.
+\item[(c)] $G'(s)<\theta\,(F(s)+t)\,G(s)$ for $0<s<b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) This is the derivative of the tangent, because $F(s)+t=\tan X$.
+
+(b) Let $x=\tan(s\theta)$. Since $s\theta<\frac\pi2-\frac\theta2$, we have $0\le tx<1$, and the addition theorem gives
+\[
+  F(s)=\frac{x+t}{1-tx}-t=\frac{(1+t^2)\,x}{1-tx}=(1+t^2)(x+tx^2+t^2x^3+\cdots).
+\]
+The Taylor coefficients of the tangent at $0$ are not negative. So $F(s)$ is the sum of a power series in $s$ without a
+constant term whose coefficients are not negative, and the coefficients of $s$, $s^2$ and $s^3$ are positive. If we divide by
+$s$, we get the same for $G$, now with positive coefficients of $1$, $s$ and $s^2$. This gives the first three properties,
+and the last one follows from $F(s)\to\infty$.
+
+(c) By \eqref{eq:F} we have $G'(s)/G(s)=F'(s)/F(s)-1/s=\theta\tan X+\theta\cot(s\theta)-1/s$. Since $\tan z>z$ for
+$0<z<\pi/2$, it follows that $\theta\cot(s\theta)<1/s$ and $G'(s)/G(s)<\theta\tan X=\theta(F(s)+t)$.
+\end{proof}
+
+\section{The main lemma}\label{sec:main}
+
+For a vertex $v$ let $e(v)$ be the number of edges of $T_v$, and let $m(v)=\mu(T_v)$ be the moment of $T_v$ with respect to
+its root $v$.
+
+\begin{lemma}\label{lem:main}
+Let $v$ be a vertex of $T$ that is not a leaf.
+\begin{enumerate}
+\item[(a)] $m(v)\le e(v)^2$, with equality if and only if $T_v$ is a path and $v$ is one of its ends.
+\item[(b)] $m(v)/e(v)<b$ and
+\[
+  F(q(v))\ge e(v)\,G\Bigl(\frac{m(v)}{e(v)}\Bigr),
+\]
+with equality if and only if $T_v$ is a spider $S(k,l)$ with $k,l\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use induction on $e(v)$. Let $c$ be a child of $v$, and write $e=e(c)$, $m=m(c)$ and $q=q(c)$. The edge $vc$ and the tree
+$T_c$ form a branch at $v$ with $e+1$ edges. By \eqref{eq:mu} its moment with respect to $v$ is $m+2e+1$, because the
+distances of the vertices of $T_c$ from $v$ are larger by $1$ than those from $c$. We show that
+\begin{equation}\label{eq:branch}
+  m\le e^2,\qquad s=\frac{m+2e+1}{e+1}<b,\qquad F(q+1)\ge(e+1)\,G(s),
+\end{equation}
+and that the first and the last inequality are equalities if this branch is a path with the end $v$, and strict otherwise.
+
+If $c$ is a leaf, then $e=m=q=0$ and $s=1<b$, and both inequalities are equalities. Now suppose that $c$ is not a leaf. By
+induction we have $m\le e^2$, with equality if and only if $T_c$ is a path with the end $c$, and further $m/e<b$ and
+$e\,G(m/e)\le F(q)$. We let the edge $vc$ grow from length $0$ to length $1$. For $0\le x\le1$ let
+\[
+  E(x)=e+x,\quad D(x)=m+2ex+x^2,\quad y(x)=\frac{D(x)}{E(x)},\quad H(x)=E(x)\,G(y(x)),
+\]
+the last one as long as $y(x)<b$. Then $y(0)=m/e$, $y(1)=s$ and $H(1)=(e+1)G(s)$. Since $D(x)-E(x)^2=m-e^2\le0$, we have
+$0<y(x)\le E(x)$. From $E'=1$, $D'=2E$ and $D=Ey$ we get $Ey'=2E-y$, and hence $H'=G(y)+(2E-y)\,G'(y)$.
+
+We claim that for every $y$ with $0<y<b$ and every real number $E\ge y$
+\begin{equation}\label{eq:claim}
+  G(y)+(2E-y)\,G'(y)\le\theta\bigl(1+(E\,G(y)+t)^2\bigr),
+\end{equation}
+with equality only for $E=y$. For $E=y$ the left side is the derivative of $sG(s)=F(s)$ at $s=y$, and $E\,G(y)=F(y)$. So both
+sides are equal by Lemma~\ref{lem:functions}(a). If $E$ grows and $y$ is fixed, then the derivative of the left side is
+$2G'(y)$, and that of the right side is $2\theta(E\,G(y)+t)G(y)\ge2\theta(F(y)+t)G(y)>2G'(y)$ by
+Lemma~\ref{lem:functions}(c). This proves the claim.
+
+As long as $y(x)<b$, let $K(x)$ be the number with $0\le K(x)<b$ and $F(K(x))=H(x)$. By Lemma~\ref{lem:functions}(a) and
+\eqref{eq:claim} we have $K'=H'/F'(K)=H'/\bigl(\theta(1+(H+t)^2)\bigr)\le1$.
+From $F(K(0))=e\,G(m/e)\le F(q)$ we get $K(0)\le q$. So $K(x)\le q+x$ and $H(x)\le F(q+x)\le F(q+1)$, where $q+1<b$ by
+Lemma~\ref{lem:perron}(a). Since $H(x)$ stays bounded, $E(x)\ge1$, and $G$ tends to infinity at $b$, the number $y(x)$ cannot
+reach $b$, and all this holds for $0\le x\le1$. For $x=1$ it gives \eqref{eq:branch}. If the last inequality in
+\eqref{eq:branch} is an equality, then $K(1)=q+1$, so $K'(x)=1$ for all $x$. Then \eqref{eq:claim} is an equality, so
+$y(x)=E(x)$ for all $x$, and $m=e^2$. Conversely, if $T_c$ is a path with the end $c$, then $m=e^2$, $q=e$ and $s=e+1$, and
+$(e+1)G(e+1)=F(e+1)=F(q+1)$. This completes the proof of \eqref{eq:branch} and of the statement after it.
+
+Now let $c_1,\dots,c_k$ be all children of $v$, and let $e_i$, $q_i$ and $s_i$ be the numbers $e$, $q$ and $s$ for $c_i$. The
+edges of $T_v$ are those of the $k$ branches. So $e(v)=\sum_i(e_i+1)$ and, by \eqref{eq:branch},
+$m(v)=\sum_i(e_i+1)s_i\le\sum_i(e_i+1)^2\le e(v)^2$. Equality holds if and only if $k=1$ and the only branch is a path with
+the end $v$. This is (a). Moreover, $m(v)/e(v)$ is a mean of the numbers $s_i$ with the weights $e_i+1$. So it is less than
+$b$, and Lemma~\ref{lem:perron}(b), \eqref{eq:branch} and the convexity of $G$ give
+\[
+  F(q(v))=\sum_iF(q_i+1)\ge\sum_i(e_i+1)\,G(s_i)\ge e(v)\,G\Bigl(\frac{m(v)}{e(v)}\Bigr).
+\]
+The first inequality is an equality if and only if all branches are paths with the end $v$. Then $s_i=e_i+1$ is the length of
+the $i$th leg, and since $G$ is strictly convex, the second one is an equality if and only if all legs have the same length.
+This is (b).
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Let $s=\mu(T)/(n-1)$. All terms of the second sum in \eqref{eq:mu} are at least $1$, so $s\ge1$. We use
+Lemma~\ref{lem:main}(b) for the root, with $e(r)=n-1$ and $m(r)=\mu(T)$. It gives $s<b$, that is $\theta<\pi/(2s+1)$, and
+\[
+  (n-1)\,G(s)\le F(q(r))=F(b-1)=\cot\theta-\tan\frac\theta2=\frac{\cos(3\theta/2)}{\sin\theta\,\cos(\theta/2)} ,
+\]
+because $(b-1+\frac12)\theta=\frac\pi2-\theta$. With \eqref{eq:F} this becomes
+\begin{equation}\label{eq:compare}
+  (n-1)\sin\theta\,\sin(s\theta)\le s\cos\tfrac{3\theta}2\,\cos\bigl((s+\tfrac12)\theta\bigr),
+\end{equation}
+with equality if and only if $T$ is a spider $S(k,l)$. For $0<\theta<\pi/(2s+1)\le\pi/3$ the angles $\theta$, $s\theta$,
+$3\theta/2$ and $(s+\frac12)\theta$ lie between $0$ and $\pi/2$. So the left side of \eqref{eq:compare} increases with
+$\theta$, starting from $0$, and the right side decreases and tends to $0$ for $\theta\to\pi/(2s+1)$. Hence \eqref{eq:angle}
+has exactly one solution $\theta^*$ in this interval, and \eqref{eq:compare} says that $\theta\le\theta^*$ for the angle
+$\theta$ of $T$. With \eqref{eq:theta} we get the theorem.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{thm:bound}]
+Let $\theta$ be the angle in \eqref{eq:theta} and $u=s\theta$, so that $0<u<\pi/2$. Since
+$\cos(u+\frac\theta2)<\cos u\cos\frac\theta2$, we get from \eqref{eq:compare}
+\[
+  n-1<s\cot u\ \frac{\cos(3\theta/2)\cos(\theta/2)}{\sin\theta}=s\cot u\ \frac{\cos(3\theta/2)}{2\sin(\theta/2)} .
+\]
+We insert this together with $\mu(T)=s(n-1)$ and $1/\rho(T)=4\sin^2(\theta/2)$:
+\begin{align*}
+  \frac{\mu(T)^2}{(n-1)\,\rho(T)^2}&=16\,s^2(n-1)\sin^4\frac\theta2<8\,s^3\cot u\,\sin^3\frac\theta2\,\cos\frac{3\theta}2\\
+  &<s^3\theta^3\cot u=u^3\cot u\le C^2.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof that $C$ is the best constant]
+Let $c=1/(y_0\tan y_0)$. Then $c\,y_0^4=y_0^3\cot y_0=C^2$. For integers $k,l\ge1$ and $j$ with $0\le j<l$ let $T$ be the
+spider with $k$ legs of length $l$ and $j$ legs of length $1$. It has $n=kl+j+1$ vertices. We show: if $l$ tends to infinity
+and $k/l$ tends to $c$, then $\mu(T)/(\sqrt{n-1}\,\rho(T))$ tends to $C$.
+
+Let $\theta$ be the angle of $T$ in \eqref{eq:theta}, and let $u=l\theta$. Since $4\sin^2(\theta/2)=1/\rho(T)\le1/n$, the
+angle $\theta$ tends to $0$. By Lemma~\ref{lem:perron} the numbers $q$ of the children of the root are $l-1$ and $0$. So
+$l<b$, hence $u<\pi/2$, and $k\,F(l)+j\,F(1)=F(q(r))=F(b-1)=\cot\theta-\tan\frac\theta2$. We multiply this by $\theta$. Then
+the right side tends to $1$. The term with $j$ tends to $0$, because $F(1)/\theta$ tends to $1$ and
+$j\theta^2<l\theta^2=u\theta<\frac\pi2\theta$. So $k\theta F(l)$ tends to $1$. By \eqref{eq:F}
+\[
+  F(l)=\frac{\sin u}{\cos(u+\frac\theta2)\cos\frac\theta2}>\tan u .
+\]
+So $k\theta\tan u=\frac kl\,u\tan u$ is bounded, and $u$ stays below a number that is less than $\pi/2$. Therefore
+$F(l)/\tan u$ tends to $1$, and $\frac kl\,u\tan u$ tends to $1$ as well. It follows that $u\tan u$ tends to
+$1/c=y_0\tan y_0$, and, since $y\tan y$ is increasing, that $u$ tends to $y_0$. By \eqref{eq:mu} we have $\mu(T)=kl^2+j$,
+and $l^2/\rho(T)=4l^2\sin^2\frac u{2l}$ tends to $y_0^2$. Since $n-1=kl+j$ and $j<l$, we get
+\[
+  \frac{\mu(T)}{\sqrt{n-1}\,\rho(T)}=\frac{kl^2+j}{l^2\sqrt{kl+j}}\cdot\frac{l^2}{\rho(T)}\ \longrightarrow\ \sqrt c\,y_0^2=C .
+\]
+
+For every large $n$ we now choose $l=\lfloor\sqrt{n/c}\rfloor$, $k=\lfloor(n-1)/l\rfloor$ and $j=n-1-kl$. For $n\to\infty$
+the quotient $k/l$ tends to $c$. So the lower limit of $R_n/\sqrt{n-1}$ is at least $C$. Since $R_n<C\sqrt{n-1}$ for every
+$n\ge2$, the limit of $R_n/\sqrt{n-1}$ is $C$, and $R_n/\sqrt n$ has the same limit.
+\end{proof}
+
+\section{Small trees}\label{sec:small}
+
+Table~\ref{tab:small} shows the largest value $R_n$ of $\mu(T)/\rho(T)$ for small $n$ next to the bound. In all these cases
+it is attained by only one rooted tree, a spider whose legs have equal or almost equal length.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rlrrr@{\qquad\qquad}rlrrr}
+\toprule
+$n$ & legs & $\mu$ & $R_n$ & $C\sqrt{n-1}$ & $n$ & legs & $\mu$ & $R_n$ & $C\sqrt{n-1}$\\
+\midrule
+2 & 1 & 1 & 0.3820 & 0.8252 & 11 & 5, 5 & 50 & 2.2578 & 2.6094\\
+3 & 2 & 4 & 0.7922 & 1.1670 & 12 & 6, 5 & 61 & 2.3364 & 2.7368\\
+4 & 3 & 9 & 1.0855 & 1.4292 & 13 & 6, 6 & 72 & 2.5082 & 2.8585\\
+5 & 4 & 16 & 1.2962 & 1.6503 & 14 & 7, 6 & 85 & 2.5633 & 2.9752\\
+6 & 5 & 25 & 1.4529 & 1.8451 & 15 & 7, 7 & 98 & 2.7174 & 3.0875\\
+7 & 3, 3 & 18 & 1.5799 & 2.0212 & 16 & 5, 5, 5 & 75 & 2.7664 & 3.1958\\
+8 & 4, 3 & 25 & 1.7380 & 2.1832 & 17 & 8, 8 & 128 & 2.8946 & 3.3007\\
+9 & 4, 4 & 32 & 1.9540 & 2.3339 & 18 & 6, 6, 5 & 97 & 2.9828 & 3.4022\\
+10 & 5, 4 & 41 & 2.0653 & 2.4755 & 19 & 6, 6, 6 & 108 & 3.1215 & 3.5009\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The largest quotient $R_n=\mu(T)/\rho(T)$ for $n$ vertices, and the lengths of the legs and the moment of the
+spider for which it is attained.}\label{tab:small}
+\end{table}
+
+\begin{question}\label{question}
+Is $R_n$ attained, for every $n\ge2$, only by a spider whose legs differ in length by at most $1$?
+\end{question}
+
+This is true for all $n\le30$, see Section~\ref{sec:programs}. In this range the difference $C\sqrt{n-1}-R_n$ lies between
+$0.34$ and $0.45$.
+
+\section{Kemeny's constant}\label{sec:kemeny}
+
+Consider the random walk on a tree $T$ with $n\ge2$ vertices that goes in every step from the present vertex to a neighbor
+chosen uniformly at random. Let $h(x,y)$ be the expected number of steps until a walk that starts at $x$ reaches $y$ for the
+first time, with $h(x,x)=0$. \emph{Kemeny's constant} $\kappa(T)$ is the mean of $h(x,y)$ over all $y$, where $y$ has the
+weight $\deg(y)/(2(n-1))$ that it has in the stationary distribution. It does not depend on $x$ \cite{KS}. Kirkland and Zeng
+\cite[Theorem 3.1]{KZ} proved that
+\begin{equation}\label{eq:kemeny}
+  \kappa(T)=\frac1{4(n-1)}\sum_{x,y}\deg(x)\deg(y)\dist(x,y),
+\end{equation}
+where the sum runs over all ordered pairs of vertices. With this formula Ciardo, Dahl and Kirkland
+\cite[Proposition 2.2]{CDK} computed Kemeny's constant of a tree that arises from several rooted trees if their roots are
+joined by a path. This is where the moments of the parts come in. In the simplest case a new leaf is attached to the root of
+$T$, and the new tree $T'$ satisfies $n\,\kappa(T')=(n-1)\,\kappa(T)+\mu(T)+n-\frac12$ \cite[Corollary 2.3]{CDK}. So the
+moment tells how much a new leaf at the root slows the walk down, and Theorem~\ref{thm:bound} compares this effect with the
+Perron value. It also gives a bound for $\kappa(T)$ itself.
+
+\begin{corollary}\label{cor:kemeny}
+Let $T$ be a tree with $n\ge2$ vertices, and let an arbitrary vertex be the root. Then
+$\kappa(T)<\mu(T)<C\sqrt{n-1}\,\rho(T)$. In the inequality $\kappa(T)<C\sqrt{n-1}\,\rho(T)$ the constant $C$ is the best
+possible, too.
+\end{corollary}
+
+\begin{proof}
+Let $r$ be the root. We have $\dist(x,y)\le d(x)+d(y)$, and this inequality is strict for $x=y\ne r$. The sum of all degrees
+is $2(n-1)$. So \eqref{eq:kemeny} gives
+\begin{align*}
+  4(n-1)\,\kappa(T)&<\sum_{x,y}\deg(x)\deg(y)\bigl(d(x)+d(y)\bigr)\\
+  &=2\cdot2(n-1)\sum_xd(x)\deg(x)=4(n-1)\,\mu(T).
+\end{align*}
+The second inequality is Theorem~\ref{thm:bound}. Now let $T=S(k,l)$. Here $\dist(x,y)=d(x)+d(y)$, unless $x$ and $y$ lie on
+the same leg, and then the difference of the two sides is $2\min(d(x),d(y))\le2l$. The sum of the degrees of the vertices on
+one leg is $2l-1$. Therefore
+\[
+  \mu(T)-\kappa(T)\le\frac{k\,(2l-1)^2\,2l}{4kl}<2l^2=\frac2k\,\mu(T).
+\]
+So $\kappa(T)/\mu(T)$ tends to $1$ if $k$ tends to infinity. If in addition $k/l$ tends to $1/(y_0\tan y_0)$, then
+$\mu(T)/(\sqrt{n-1}\,\rho(T))$ tends to $C$, as we have shown at the end of Section~\ref{sec:proofs} (with $j=0$), and
+$\kappa(T)/(\sqrt{n-1}\,\rho(T))$ has the same limit.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs accompany this paper as ancillary files, with a file \file{table.json} that contains
+Table~\ref{tab:small}. They need no other packages, share no code, and together run for less than a minute. No computation is
+used in the proofs.
+
+The program \file{verify.py} starts from the definitions. It checks Proposition~\ref{prop:counter} for $l\le20$ and some
+larger $l$, Theorems~\ref{thm:bound} and~\ref{thm:exact} for all $7812$ rooted trees with $2$ to $12$ vertices, and
+Corollary~\ref{cor:kemeny} for those with at most $8$ vertices, with $\kappa(T)$ computed from the numbers $h(x,y)$. The
+inequalities, except the one in Theorem~\ref{thm:exact}, are tested without rounding. The program \file{second\_check.py}
+follows the proof. It checks Lemma~\ref{lem:functions} and \eqref{eq:claim} at random points and Lemma~\ref{lem:main} for the
+same $7812$ trees and for $400$ larger random trees, in floating point arithmetic. Then it finds $R_n$ for all $n\le24$, or
+for all $n\le30$ if it is started with the argument $30$. For this it does not list the trees, but computes, for a given number
+$\lambda$ and for all pairs of a number of edges and a moment, the smallest possible value of the sum $A(r)$ if the numbers
+$a(v)$ are defined by the formula in \eqref{eq:step}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Ciardo}
+L. Ciardo, Perron value and moment of rooted trees, \emph{Linear Algebra Appl.} \textbf{635} (2022), 69-94.
+\href{https://doi.org/10.1016/j.laa.2021.11.004}{doi:10.1016/j.laa.2021.11.004},
+\href{https://arxiv.org/abs/2105.03466}{arXiv:2105.03466}. The numbers of statements are those of the preprint. The
+conjecture has the same number in the journal.
+
+\bibitem{CDK}
+L. Ciardo, G. Dahl, and S. Kirkland, On Kemeny's constant for trees with fixed order and diameter, \emph{Linear Multilinear
+Algebra} \textbf{70} (2022), 2331-2353. \href{https://arxiv.org/abs/2003.08286}{arXiv:2003.08286}.
+
+\bibitem{KS}
+J. G. Kemeny and J. L. Snell, \emph{Finite Markov Chains}, D. Van Nostrand, Princeton, 1960.
+
+\bibitem{KNS}
+S. Kirkland, M. Neumann, and B. L. Shader, Characteristic vertices of weighted trees via Perron values, \emph{Linear
+Multilinear Algebra} \textbf{40} (1996), 311-325.
+\href{https://doi.org/10.1080/03081089608818448}{doi:10.1080/03081089608818448}.
+
+\bibitem{KZ}
+S. Kirkland and Z. Zeng, Kemeny's constant and an analogue of Braess' paradox for trees, \emph{Electron. J. Linear Algebra}
+\textbf{31} (2016), 444-464. \href{https://doi.org/10.13001/1081-3810.3222}{doi:10.13001/1081-3810.3222}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Moment and Perron value of rooted trees: a conjecture of Ciardo and the sharp bound"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Ciardo conjectured that the moment of a rooted tree with n vertices is at most a constant times ln(n) times its
+  Perron value, the largest eigenvalue of its bottleneck matrix. This repository has a paper that shows that this
+  is false, and that the moment is less than C sqrt(n-1) times the Perron value with the best possible constant
+  C = 0.82516..., and two programs that check the results on small trees. Not peer reviewed. The programs and the
+  data are under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0
+  International License (CC BY 4.0).
+keywords:
+  - rooted tree
+  - Perron value
+  - bottleneck matrix
+  - moment
+  - Kemeny's constant
