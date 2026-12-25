@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.07629"
 license: MIT
 abstract: >-
   Ciardo conjectured that the moment of a rooted tree with n vertices is at most a constant times ln(n) times its

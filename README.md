@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07629](https://hexagonmath.org/2612.07629).
 
 How heavy is a tree if one looks at it from one of its points? L. Ciardo compared two answers to this question
 [1] and conjectured that their quotient grows at most like the logarithm of the number of points. The paper in
