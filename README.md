@@ -71,7 +71,7 @@ fractions, so nothing is rounded.
 
 This takes about half a minute, shares no code with the first program, and follows the proof. It also finds the
 largest quotient among all trees with n points for n up to 24, without a list of the trees. The numbers for n up
-to 19 are in [table.json](table.json). Both programs run on GitHub after every change. They only cover small
+to 19 are in [table.json](table.json). They only cover small
 cases. That the bound holds for every n rests on the proof, which does not use them.
 
 ## Earlier work
