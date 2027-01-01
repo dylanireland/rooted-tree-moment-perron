@@ -35,7 +35,7 @@ network is connected [4].
 
 ## The answer
 
-Take l chains with l points each and tie one end of each of them to the root. This tree has n = l^2 + 1 points,
+Take l chains with l points each, l at least 2, and tie one end of each of them to the root. This tree has n = l^2 + 1 points,
 its moment is l^3, and its Perron value is at most (3 l^2 + l + 2)/2, because no row of the table has a larger
 sum. So the quotient is at least l/2, which is half the square root of n - 1. For l = 160 there are 25601 points,
 the quotient is 118.15..., and the logarithm of n is only 10.15...
